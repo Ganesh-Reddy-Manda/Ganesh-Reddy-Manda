@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 Generate custom theme-aware (dark & light) animated SVG assets and sync
-live GitHub metrics into README.md using only the Python standard library.
+live GitHub + LeetCode metrics into README.md using only Python stdlib.
 
 Modes:
   --mode=preview  Generate SVGs offline (no network calls, honest placeholders)
-  --mode=live     Fetch real GitHub stats & repos via REST + GraphQL APIs
+  --mode=live     Fetch real GitHub & LeetCode stats via APIs
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import math
 import os
 import re
 import urllib.error
@@ -26,11 +27,12 @@ ASSETS_DIR = ROOT / "assets"
 README_PATH = ROOT / "README.md"
 
 DEFAULT_USERNAME = "Ganesh-Reddy-Manda"
+DEFAULT_LEETCODE_USERNAME = ""  # Set your LeetCode username here or via LEETCODE_USERNAME env var
 DISPLAY_NAME = "Ganesh Reddy Manda"
 ROLE_LINES = [
     "Python Full Stack Developer",
-    "Django REST + React Builder",
-    "Shipping Real-World Web Apps",
+    "Django · React · Flask Builder",
+    "CSE Student & Problem Solver",
 ]
 
 THEMES: dict[str, dict[str, str]] = {
@@ -58,11 +60,13 @@ THEMES: dict[str, dict[str, str]] = {
         "amber": "#FBBF24",
         "amber_bg": "#291E0B",
         "amber_border": "#92400E",
+        "rose": "#FB7185",
+        "rose_bg": "#2D1219",
+        "rose_border": "#881337",
         "track": "#1E293B",
         "glow_opacity": "0.18",
         "badge_dot": "#34D399",
         "term_bar": "#0D1321",
-        "shadow": "#000000",
     },
     "light": {
         "bg": "#FFFFFF",
@@ -88,11 +92,13 @@ THEMES: dict[str, dict[str, str]] = {
         "amber": "#D97706",
         "amber_bg": "#FEF3C7",
         "amber_border": "#FDE68A",
+        "rose": "#E11D48",
+        "rose_bg": "#FFE4E6",
+        "rose_border": "#FECDD3",
         "track": "#E2E8F0",
         "glow_opacity": "0.10",
         "badge_dot": "#059669",
         "term_bar": "#EEF2F7",
-        "shadow": "#94A3B8",
     },
 }
 
@@ -116,7 +122,8 @@ SKILL_COLUMNS = [
         [
             "React 19",
             "TypeScript",
-            "JavaScript (ES6+)",
+            "JavaScript",
+            "Angular",
             "Vite",
             "Tailwind CSS",
             "HTML5 & CSS3",
@@ -131,25 +138,25 @@ SKILL_COLUMNS = [
             "Python 3.12",
             "Django 5",
             "Django REST",
-            "REST API Design",
-            "SimpleJWT Auth",
+            "Flask",
+            "SimpleJWT",
+            "REST APIs",
             "Webhooks",
-            "CORS & Security",
             "Gunicorn",
         ],
     ),
     (
-        "DATABASE & DATA",
+        "DATA & ML",
         "indigo",
         [
             "PostgreSQL",
             "SQLite",
             "Django ORM",
-            "SQL Queries",
+            "SQL",
+            "Pandas",
+            "Scikit-learn",
             "Idempotency",
-            "Data Modeling",
-            "WhiteNoise",
-            "dj-database-url",
+            "Recharts",
         ],
     ),
     (
@@ -158,12 +165,12 @@ SKILL_COLUMNS = [
         [
             "Git & GitHub",
             "GitHub Actions",
-            "Render Deploy",
-            "Vercel Deploy",
-            "Axios & Fetch",
-            "Recharts",
+            "Render",
+            "Vercel",
+            "WhiteNoise",
+            "Axios / Fetch",
             "Postman / cURL",
-            "VS Code",
+            "LeetCode DSA",
         ],
     ),
 ]
@@ -197,18 +204,27 @@ def format_num(value: int | None) -> str:
     return str(value)
 
 
-def api_request(url: str, token: str | None = None, payload: dict[str, Any] | None = None) -> Any:
+def api_request(
+    url: str,
+    token: str | None = None,
+    payload: dict[str, Any] | None = None,
+    extra_headers: dict[str, str] | None = None,
+) -> Any:
     headers = {
-        "Accept": "application/vnd.github+json",
+        "Accept": "application/json",
         "User-Agent": f"{DEFAULT_USERNAME}-profile-generator",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
+    if extra_headers:
+        headers.update(extra_headers)
     data = None
     if payload is not None:
         data = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST" if data else "GET")
+    req = urllib.request.Request(
+        url, data=data, headers=headers, method="POST" if data else "GET"
+    )
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -228,7 +244,6 @@ def compute_streaks(days: list[dict[str, Any]]) -> tuple[int, int]:
 
     current = 0
     idx = len(days) - 1
-    # Allow today to be 0 if yesterday had commits (fair timezone grace)
     if idx >= 0 and days[idx].get("contributionCount", 0) == 0:
         idx -= 1
     while idx >= 0 and days[idx].get("contributionCount", 0) > 0:
@@ -253,13 +268,15 @@ def fetch_live_stats(username: str, token: str | None) -> dict[str, Any]:
         "updated_at": ist_now_label(),
     }
 
-    user_data = api_request(f"https://api.github.com/users/{username}", token)
+    gh_headers = {"Accept": "application/vnd.github+json"}
+    user_data = api_request(f"https://api.github.com/users/{username}", token, extra_headers=gh_headers)
     stats["public_repos"] = user_data.get("public_repos", 0)
     stats["followers"] = user_data.get("followers", 0)
 
     repos_data = api_request(
         f"https://api.github.com/users/{username}/repos?per_page=100&type=owner&sort=updated",
         token,
+        extra_headers=gh_headers,
     )
     own_repos = [r for r in repos_data if not r.get("fork")]
     stats["stars"] = sum(int(r.get("stargazers_count", 0)) for r in own_repos)
@@ -270,7 +287,7 @@ def fetch_live_stats(username: str, token: str | None) -> dict[str, Any]:
         if not lang_url:
             continue
         try:
-            repo_langs = api_request(lang_url, token)
+            repo_langs = api_request(lang_url, token, extra_headers=gh_headers)
             for lang, size in repo_langs.items():
                 lang_bytes[lang] = lang_bytes.get(lang, 0) + int(size)
         except Exception:
@@ -288,7 +305,6 @@ def fetch_live_stats(username: str, token: str | None) -> dict[str, Any]:
             for name, size in top
         ]
 
-    # Pick latest updated non-profile repos for README activity table
     recent = [r for r in own_repos if r.get("name", "").lower() != username.lower()][:4]
     stats["recent_repos"] = [
         {
@@ -302,7 +318,6 @@ def fetch_live_stats(username: str, token: str | None) -> dict[str, Any]:
         for r in recent
     ]
 
-    # Use GraphQL if token is present for exact commit counts, PRs & streaks
     if token:
         query = """
         query($login: String!) {
@@ -329,6 +344,7 @@ def fetch_live_stats(username: str, token: str | None) -> dict[str, Any]:
                 "https://api.github.com/graphql",
                 token,
                 payload={"query": query, "variables": {"login": username}},
+                extra_headers=gh_headers,
             )
             user_node = (gql.get("data") or {}).get("user") or {}
             cc = user_node.get("contributionsCollection") or {}
@@ -363,14 +379,108 @@ def preview_stats(username: str) -> dict[str, Any]:
         "prs": None,
         "current_streak": None,
         "longest_streak": None,
-        "languages": [
-            {"name": "Python", "pct": 0.0, "color": LANG_COLORS["Python"]},
-            {"name": "JavaScript", "pct": 0.0, "color": LANG_COLORS["JavaScript"]},
-            {"name": "TypeScript", "pct": 0.0, "color": LANG_COLORS["TypeScript"]},
-            {"name": "CSS", "pct": 0.0, "color": LANG_COLORS["CSS"]},
-        ],
+        "languages": [],
         "recent_repos": [],
         "updated_at": "Awaiting first GitHub Action sync",
+    }
+
+
+def fetch_leetcode_stats(lc_username: str) -> dict[str, Any]:
+    result: dict[str, Any] = {
+        "configured": bool(lc_username),
+        "synced": False,
+        "username": lc_username,
+        "solved_total": None,
+        "all_total": None,
+        "easy": None,
+        "easy_total": None,
+        "medium": None,
+        "medium_total": None,
+        "hard": None,
+        "hard_total": None,
+        "ranking": None,
+        "streak": None,
+        "total_active_days": None,
+        "updated_at": ist_now_label(),
+    }
+    if not lc_username:
+        return result
+
+    query = """
+    query userProfile($username: String!) {
+      allQuestionsCount {
+        difficulty
+        count
+      }
+      matchedUser(username: $username) {
+        profile {
+          ranking
+        }
+        submitStatsGlobal {
+          acSubmissionNum {
+            difficulty
+            count
+          }
+        }
+        userCalendar {
+          streak
+          totalActiveDays
+        }
+      }
+    }
+    """
+    data = api_request(
+        "https://leetcode.com/graphql",
+        payload={"query": query, "variables": {"username": lc_username}},
+        extra_headers={"Referer": "https://leetcode.com"},
+    )
+    payload_data = data.get("data") or {}
+    user = payload_data.get("matchedUser")
+    if not user:
+        print(f"[warn] LeetCode user '{lc_username}' not found.")
+        return result
+
+    totals = {item["difficulty"]: int(item["count"]) for item in payload_data.get("allQuestionsCount") or []}
+    solved_list = (user.get("submitStatsGlobal") or {}).get("acSubmissionNum") or []
+    solved = {item["difficulty"]: int(item["count"]) for item in solved_list}
+    cal = user.get("userCalendar") or {}
+
+    result.update(
+        {
+            "synced": True,
+            "solved_total": solved.get("All", 0),
+            "all_total": totals.get("All", 0),
+            "easy": solved.get("Easy", 0),
+            "easy_total": totals.get("Easy", 0),
+            "medium": solved.get("Medium", 0),
+            "medium_total": totals.get("Medium", 0),
+            "hard": solved.get("Hard", 0),
+            "hard_total": totals.get("Hard", 0),
+            "ranking": (user.get("profile") or {}).get("ranking"),
+            "streak": cal.get("streak"),
+            "total_active_days": cal.get("totalActiveDays"),
+        }
+    )
+    return result
+
+
+def preview_leetcode_stats(lc_username: str) -> dict[str, Any]:
+    return {
+        "configured": bool(lc_username),
+        "synced": False,
+        "username": lc_username,
+        "solved_total": None,
+        "all_total": None,
+        "easy": None,
+        "easy_total": None,
+        "medium": None,
+        "medium_total": None,
+        "hard": None,
+        "hard_total": None,
+        "ranking": None,
+        "streak": None,
+        "total_active_days": None,
+        "updated_at": "Set LEETCODE_USERNAME to auto-sync",
     }
 
 
@@ -423,9 +533,7 @@ def generate_hero_svg(theme_name: str, stats: dict[str, Any]) -> str:
     .role-1 {{ animation: cycle1 9s ease-in-out infinite; }}
     .role-2 {{ animation: cycle2 9s ease-in-out infinite; opacity: 0; }}
     .role-3 {{ animation: cycle3 9s ease-in-out infinite; opacity: 0; }}
-    .scan {{
-      animation: scan 6.5s linear infinite;
-    }}
+    .scan {{ animation: scan 6.5s linear infinite; }}
     @keyframes pulse {{
       0%, 100% {{ opacity: 1; transform: scale(1); }}
       50% {{ opacity: 0.45; transform: scale(1.4); }}
@@ -480,7 +588,7 @@ def generate_hero_svg(theme_name: str, stats: dict[str, Any]) -> str:
     </g>
 
     <!-- Short Value Line -->
-    <text x="54" y="218" class="sans" font-size="15.5" fill="{t['text_sub']}">Building clean REST APIs, responsive React UIs, and production-ready products.</text>
+    <text x="54" y="218" class="sans" font-size="15.5" fill="{t['text_sub']}">CS Engineering student building full-stack APIs, React UIs &amp; ML web apps.</text>
 
     <!-- Compact Core Pills -->
     <g transform="translate(54, 244)">
@@ -493,8 +601,8 @@ def generate_hero_svg(theme_name: str, stats: dict[str, Any]) -> str:
       <rect x="206" y="0" width="84" height="30" rx="8" fill="{t['indigo_bg']}" stroke="{t['indigo_border']}" stroke-width="1"/>
       <text x="248" y="19.5" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="{t['indigo']}">React</text>
 
-      <rect x="302" y="0" width="122" height="30" rx="8" fill="{t['amber_bg']}" stroke="{t['amber_border']}" stroke-width="1"/>
-      <text x="363" y="19.5" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="{t['amber']}">PostgreSQL</text>
+      <rect x="302" y="0" width="102" height="30" rx="8" fill="{t['amber_bg']}" stroke="{t['amber_border']}" stroke-width="1"/>
+      <text x="353" y="19.5" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="{t['amber']}">LeetCode</text>
     </g>
 
     <!-- Right Terminal Card -->
@@ -504,27 +612,25 @@ def generate_hero_svg(theme_name: str, stats: dict[str, Any]) -> str:
       <rect x="0" y="22" width="392" height="14" fill="{t['term_bar']}"/>
       <line x1="0" y1="36" x2="392" y2="36" stroke="{t['border']}" stroke-width="1"/>
 
-      <!-- Window dots -->
       <circle cx="20" cy="18" r="5" fill="#EF4444" opacity="0.9"/>
       <circle cx="38" cy="18" r="5" fill="#F59E0B" opacity="0.9"/>
       <circle cx="56" cy="18" r="5" fill="#10B981" opacity="0.9"/>
       <text x="372" y="22" text-anchor="end" class="mono" font-size="11" fill="{t['text_muted']}">stack.config.py</text>
 
-      <!-- Terminal Lines -->
       <text x="22" y="68" class="mono" font-size="12.5" fill="{t['text_muted']}">$</text>
       <text x="38" y="68" class="mono" font-size="12.5" fill="{t['text']}">whoami --stack</text>
 
       <text x="22" y="100" class="mono" font-size="12" fill="{t['cyan']}">frontend</text>
       <text x="100" y="100" class="mono" font-size="12" fill="{t['text_muted']}">-&gt;</text>
-      <text x="124" y="100" class="mono" font-size="12" fill="{t['text']}">React 19 · TS · Vite</text>
+      <text x="124" y="100" class="mono" font-size="12" fill="{t['text']}">React 19 · TS · Angular</text>
 
       <text x="22" y="126" class="mono" font-size="12" fill="{t['emerald']}">backend </text>
       <text x="100" y="126" class="mono" font-size="12" fill="{t['text_muted']}">-&gt;</text>
-      <text x="124" y="126" class="mono" font-size="12" fill="{t['text']}">Django 5 · DRF · JWT</text>
+      <text x="124" y="126" class="mono" font-size="12" fill="{t['text']}">Django 5 · DRF · Flask</text>
 
-      <text x="22" y="152" class="mono" font-size="12" fill="{t['indigo']}">database</text>
+      <text x="22" y="152" class="mono" font-size="12" fill="{t['indigo']}">data/ml </text>
       <text x="100" y="152" class="mono" font-size="12" fill="{t['text_muted']}">-&gt;</text>
-      <text x="124" y="152" class="mono" font-size="12" fill="{t['text']}">PostgreSQL · SQLite</text>
+      <text x="124" y="152" class="mono" font-size="12" fill="{t['text']}">PostgreSQL · Sklearn</text>
 
       <text x="22" y="178" class="mono" font-size="12" fill="{t['amber']}">deploy  </text>
       <text x="100" y="178" class="mono" font-size="12" fill="{t['text_muted']}">-&gt;</text>
@@ -546,9 +652,9 @@ def generate_architecture_svg(theme_name: str) -> str:
     t = THEMES[theme_name]
     w, h = 1200, 210
     nodes = [
-        ("01", "CLIENT UI", "React 19 · Vite", "Tailwind · Leaflet", t["cyan"], t["cyan_bg"], t["cyan_border"]),
-        ("02", "AUTH & API", "Django REST", "SimpleJWT · CORS", t["emerald"], t["emerald_bg"], t["emerald_border"]),
-        ("03", "LOGIC", "Python Services", "Orders · Webhooks", t["indigo"], t["indigo_bg"], t["indigo_border"]),
+        ("01", "CLIENT UI", "React 19 · Vite", "Tailwind · Angular", t["cyan"], t["cyan_bg"], t["cyan_border"]),
+        ("02", "AUTH & API", "Django · Flask", "SimpleJWT · REST", t["emerald"], t["emerald_bg"], t["emerald_border"]),
+        ("03", "LOGIC & ML", "Python Services", "Webhooks · Sklearn", t["indigo"], t["indigo_bg"], t["indigo_border"]),
         ("04", "STORAGE", "PostgreSQL", "SQLite · ORM", t["amber"], t["amber_bg"], t["amber_border"]),
         ("05", "SHIP LIVE", "Render · Vercel", "Gunicorn · Actions", t["cyan"], t["cyan_bg"], t["cyan_border"]),
     ]
@@ -600,8 +706,9 @@ def generate_architecture_svg(theme_name: str) -> str:
 
 def generate_skills_svg(theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 1200, 290
+    w, h = 1200, 298
     col_w = 270
+    col_h = 210
     gap = 18
     start_x = 33
     start_y = 60
@@ -621,7 +728,7 @@ def generate_skills_svg(theme_name: str) -> str:
         px, py = 16, 48
         max_inner = col_w - 32
         for item in items:
-            pw = min(max_inner, max(68, int(approx_text_width(item, 11.2, mono=False) + 22)))
+            pw = min(max_inner, max(66, int(approx_text_width(item, 11.2, mono=False) + 22)))
             if px + pw > col_w - 14:
                 px = 16
                 py += 36
@@ -633,7 +740,7 @@ def generate_skills_svg(theme_name: str) -> str:
 
         cols_svg.append(f"""
     <g transform="translate({x}, {start_y})">
-      <rect x="0" y="0" width="{col_w}" height="202" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
+      <rect x="0" y="0" width="{col_w}" height="{col_h}" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
       <circle cx="22" cy="24" r="4.5" fill="{accent}"/>
       <text x="34" y="28" class="mono" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="{accent}">{esc(label)}</text>
       {''.join(pills)}
@@ -678,7 +785,6 @@ def generate_stats_svg(theme_name: str, stats: dict[str, Any]) -> str:
       <text x="18" y="134" class="sans" font-size="11.5" fill="{t['text_sub']}">{esc(sub)}</text>
     </g>""")
 
-    # Right panel: Top languages bar & legend
     panel_x = 816
     panel_w = 352
     bar_w = panel_w - 36
@@ -709,15 +815,14 @@ def generate_stats_svg(theme_name: str, stats: dict[str, Any]) -> str:
             )
         sync_note = f"Live data · {esc(stats['updated_at'])}"
     else:
-        # Clean honest preview bar before first Actions sync
         placeholder = [
-            ("Python", 40, LANG_COLORS["Python"]),
-            ("JavaScript", 25, LANG_COLORS["JavaScript"]),
+            ("Python", 35, LANG_COLORS["Python"]),
+            ("JavaScript", 30, LANG_COLORS["JavaScript"]),
             ("TypeScript", 20, LANG_COLORS["TypeScript"]),
-            ("CSS", 15, LANG_COLORS["CSS"]),
+            ("HTML", 15, LANG_COLORS["HTML"]),
         ]
         cursor_x = 0.0
-        for name, pct, color in placeholder:
+        for _, pct, color in placeholder:
             seg_w = (pct / 100.0) * bar_w
             bar_segs.append(
                 f'<rect x="{cursor_x:.2f}" y="0" width="{seg_w:.2f}" height="14" fill="{color}" opacity="0.45"/>'
@@ -745,7 +850,6 @@ def generate_stats_svg(theme_name: str, stats: dict[str, Any]) -> str:
 
   {''.join(tile_svgs)}
 
-  <!-- Top Languages Card -->
   <g transform="translate({panel_x}, 66)">
     <rect x="0" y="0" width="{panel_w}" height="154" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
     <text x="18" y="30" class="mono" font-size="10.2" font-weight="700" letter-spacing="0.8" fill="{t['text_muted']}">TOP LANGUAGES</text>
@@ -757,6 +861,126 @@ def generate_stats_svg(theme_name: str, stats: dict[str, Any]) -> str:
   </g>
 
   <text x="32" y="242" class="mono" font-size="10.2" fill="{t['text_muted']}">github.com/{esc(stats['username'])} · Powered by GitHub Actions + native SVG</text>
+</svg>
+"""
+
+
+def generate_leetcode_svg(theme_name: str, lc: dict[str, Any]) -> str:
+    t = THEMES[theme_name]
+    w, h = 1200, 224
+    radius = 56
+    circ = 2 * math.pi * radius
+
+    if lc["synced"] and lc["all_total"]:
+        solved_total = int(lc["solved_total"] or 0)
+        all_total = int(lc["all_total"] or 1)
+        easy = int(lc["easy"] or 0)
+        easy_t = max(1, int(lc["easy_total"] or 1))
+        med = int(lc["medium"] or 0)
+        med_t = max(1, int(lc["medium_total"] or 1))
+        hard = int(lc["hard"] or 0)
+        hard_t = max(1, int(lc["hard_total"] or 1))
+
+        # Proportional ring dash using Easy/Medium/Hard shares of total solved (visual & clean)
+        denom = max(1, solved_total)
+        easy_len = (easy / denom) * circ
+        med_len = (med / denom) * circ
+        hard_len = (hard / denom) * circ
+
+        ring_svg = f"""
+      <circle cx="0" cy="0" r="{radius}" fill="none" stroke="{t['track']}" stroke-width="11"/>
+      <circle cx="0" cy="0" r="{radius}" fill="none" stroke="{t['emerald']}" stroke-width="11" stroke-dasharray="{easy_len:.2f} {circ:.2f}" stroke-dashoffset="0" stroke-linecap="butt" transform="rotate(-90)"/>
+      <circle cx="0" cy="0" r="{radius}" fill="none" stroke="{t['amber']}" stroke-width="11" stroke-dasharray="{med_len:.2f} {circ:.2f}" stroke-dashoffset="{-easy_len:.2f}" stroke-linecap="butt" transform="rotate(-90)"/>
+      <circle cx="0" cy="0" r="{radius}" fill="none" stroke="{t['rose']}" stroke-width="11" stroke-dasharray="{hard_len:.2f} {circ:.2f}" stroke-dashoffset="{-(easy_len + med_len):.2f}" stroke-linecap="butt" transform="rotate(-90)"/>
+      <text x="0" y="6" text-anchor="middle" class="sans" font-size="30" font-weight="800" fill="{t['text']}">{solved_total}</text>
+      <text x="0" y="26" text-anchor="middle" class="mono" font-size="10.5" fill="{t['text_muted']}">/ {all_total} solved</text>"""
+
+        bar_rows = [
+            ("EASY", easy, easy_t, t["emerald"], 82),
+            ("MEDIUM", med, med_t, t["amber"], 124),
+            ("HARD", hard, hard_t, t["rose"], 166),
+        ]
+        rank_val = f"#{lc['ranking']:,}" if isinstance(lc.get("ranking"), int) else "—"
+        streak_val = f"{lc['streak']}d" if lc.get("streak") is not None else "—"
+        active_val = f"{lc['total_active_days']}" if lc.get("total_active_days") is not None else "—"
+        header_right = f"leetcode.com/u/{esc(lc['username'])} · Synced {esc(lc['updated_at'])}"
+    else:
+        ring_svg = f"""
+      <circle cx="0" cy="0" r="{radius}" fill="none" stroke="{t['track']}" stroke-width="11"/>
+      <circle cx="0" cy="0" r="{radius}" fill="none" stroke="{t['emerald']}" stroke-width="11" stroke-dasharray="120 {circ:.2f}" stroke-dashoffset="0" opacity="0.45" transform="rotate(-90)"/>
+      <circle cx="0" cy="0" r="{radius}" fill="none" stroke="{t['amber']}" stroke-width="11" stroke-dasharray="95 {circ:.2f}" stroke-dashoffset="-120" opacity="0.45" transform="rotate(-90)"/>
+      <circle cx="0" cy="0" r="{radius}" fill="none" stroke="{t['rose']}" stroke-width="11" stroke-dasharray="30 {circ:.2f}" stroke-dashoffset="-215" opacity="0.45" transform="rotate(-90)"/>
+      <text x="0" y="7" text-anchor="middle" class="sans" font-size="26" font-weight="800" fill="{t['text']}">DSA</text>
+      <text x="0" y="26" text-anchor="middle" class="mono" font-size="10" fill="{t['text_muted']}">auto-sync</text>"""
+
+        bar_rows = [
+            ("EASY", 0, 1, t["emerald"], 82),
+            ("MEDIUM", 0, 1, t["amber"], 124),
+            ("HARD", 0, 1, t["rose"], 166),
+        ]
+        rank_val = "—"
+        streak_val = "—"
+        active_val = "—"
+        header_right = (
+            f"leetcode.com/u/{esc(lc['username'])} · Awaiting Action sync"
+            if lc["configured"]
+            else "Ready to connect · Share LeetCode username"
+        )
+
+    bar_w = 430
+    bars_svg = []
+    for label, count, total, color, by in bar_rows:
+        fill_w = (count / total) * bar_w if lc["synced"] else 0.0
+        count_text = f"{count} / {total}" if lc["synced"] else "sync pending"
+        bars_svg.append(f"""
+      <text x="278" y="{by}" class="mono" font-size="11.2" font-weight="700" letter-spacing="0.8" fill="{color}">{label}</text>
+      <text x="{278 + bar_w}" y="{by}" text-anchor="end" class="mono" font-size="11.2" fill="{t['text_sub']}">{esc(count_text)}</text>
+      <rect x="278" y="{by + 10}" width="{bar_w}" height="10" rx="5" fill="{t['track']}"/>
+      <rect x="278" y="{by + 10}" width="{max(0.0, fill_w):.2f}" height="10" rx="5" fill="{color}"/>""")
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Live LeetCode DSA Telemetry">
+  <style>
+    .sans {{ font-family: {SANS}; }}
+    .mono {{ font-family: {MONO}; }}
+  </style>
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1.2"/>
+  <text x="32" y="38" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="{t['amber']}">LEETCODE · DSA PROGRESS</text>
+  <text x="1168" y="38" text-anchor="end" class="sans" font-size="12" fill="{t['text_muted']}">{header_right}</text>
+
+  <!-- Ring card -->
+  <g transform="translate(136, 128)">
+    {ring_svg}
+  </g>
+
+  <!-- Difficulty bars -->
+  {''.join(bars_svg)}
+
+  <!-- Right metric pills -->
+  <g transform="translate(756, 66)">
+    <rect x="0" y="0" width="128" height="118" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
+    <rect x="0" y="0" width="128" height="3.5" rx="2" fill="{t['cyan']}"/>
+    <text x="16" y="30" class="mono" font-size="10" font-weight="700" letter-spacing="0.7" fill="{t['text_muted']}">RANKING</text>
+    <text x="16" y="76" class="sans" font-size="22" font-weight="800" fill="{t['text']}">{esc(rank_val)}</text>
+    <text x="16" y="100" class="sans" font-size="11" fill="{t['text_sub']}">Global rank</text>
+  </g>
+
+  <g transform="translate(898, 66)">
+    <rect x="0" y="0" width="128" height="118" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
+    <rect x="0" y="0" width="128" height="3.5" rx="2" fill="{t['amber']}"/>
+    <text x="16" y="30" class="mono" font-size="10" font-weight="700" letter-spacing="0.7" fill="{t['text_muted']}">MAX STREAK</text>
+    <text x="16" y="76" class="sans" font-size="24" font-weight="800" fill="{t['text']}">{esc(streak_val)}</text>
+    <text x="16" y="100" class="sans" font-size="11" fill="{t['text_sub']}">Best run</text>
+  </g>
+
+  <g transform="translate(1040, 66)">
+    <rect x="0" y="0" width="128" height="118" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
+    <rect x="0" y="0" width="128" height="3.5" rx="2" fill="{t['emerald']}"/>
+    <text x="16" y="30" class="mono" font-size="10" font-weight="700" letter-spacing="0.7" fill="{t['text_muted']}">ACTIVE DAYS</text>
+    <text x="16" y="76" class="sans" font-size="24" font-weight="800" fill="{t['text']}">{esc(active_val)}</text>
+    <text x="16" y="100" class="sans" font-size="11" fill="{t['text_sub']}">Practice days</text>
+  </g>
+
+  <text x="32" y="206" class="mono" font-size="10.2" fill="{t['text_muted']}">Live GraphQL sync via GitHub Actions · Zero external card servers</text>
 </svg>
 """
 
@@ -799,6 +1023,10 @@ def main() -> None:
         "--username",
         default=os.environ.get("GITHUB_REPOSITORY_OWNER") or DEFAULT_USERNAME,
     )
+    parser.add_argument(
+        "--leetcode",
+        default=os.environ.get("LEETCODE_USERNAME") or DEFAULT_LEETCODE_USERNAME,
+    )
     args = parser.parse_args()
 
     token = os.environ.get("GITHUB_TOKEN")
@@ -807,10 +1035,19 @@ def main() -> None:
             stats = fetch_live_stats(args.username, token)
             print(f"[ok] Fetched live GitHub data for {args.username}")
         except urllib.error.URLError as exc:
-            print(f"[warn] Live fetch failed ({exc}); keeping preview mode output.")
+            print(f"[warn] Live GitHub fetch failed ({exc}); keeping preview mode output.")
             stats = preview_stats(args.username)
+
+        try:
+            lc = fetch_leetcode_stats(args.leetcode)
+            if lc["synced"]:
+                print(f"[ok] Fetched live LeetCode data for {args.leetcode}")
+        except Exception as exc:
+            print(f"[warn] Live LeetCode fetch failed ({exc}); keeping preview mode output.")
+            lc = preview_leetcode_stats(args.leetcode)
     else:
         stats = preview_stats(args.username)
+        lc = preview_leetcode_stats(args.leetcode)
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for theme_name in ("dark", "light"):
@@ -826,11 +1063,14 @@ def main() -> None:
         (ASSETS_DIR / f"stats-{theme_name}.svg").write_text(
             generate_stats_svg(theme_name, stats), encoding="utf-8"
         )
+        (ASSETS_DIR / f"leetcode-{theme_name}.svg").write_text(
+            generate_leetcode_svg(theme_name, lc), encoding="utf-8"
+        )
 
     if args.mode == "live" and stats["synced"]:
         update_readme_recent_repos(stats)
 
-    print(f"[ok] Generated 8 SVGs in {ASSETS_DIR}")
+    print(f"[ok] Generated 10 SVGs in {ASSETS_DIR}")
 
 
 if __name__ == "__main__":

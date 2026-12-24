@@ -11,10 +11,11 @@
 
 <!-- CLEAN QUICK NAVIGATION -->
 <p>
-  <a href="#featured-projects"><strong>Featured Projects</strong></a> ·
+  <a href="#featured-projects"><strong>Projects</strong></a> ·
   <a href="#how-i-build"><strong>Architecture</strong></a> ·
   <a href="#toolkit"><strong>Toolkit</strong></a> ·
-  <a href="#live-telemetry"><strong>Live Stats</strong></a> ·
+  <a href="#leetcode"><strong>LeetCode</strong></a> ·
+  <a href="#live-telemetry"><strong>GitHub Stats</strong></a> ·
   <a href="#connect"><strong>Connect</strong></a>
 </p>
 
@@ -24,10 +25,11 @@
 
 ### Hey, I'm Ganesh
 
-I'm an aspiring **Python Full Stack Developer** focused on turning practical ideas into fast, reliable web apps — from **Django REST APIs & JWT authentication** to **PostgreSQL data models** and **responsive React frontends**.
+I'm a **Computer Science Engineering student** and aspiring **Python Full Stack Developer** building fast, reliable web apps — from **Django / Flask APIs & JWT auth** to **PostgreSQL databases**, **React UIs**, and **ML-powered tools**.
 
-- **Currently building:** Full-stack products with **Django 5**, **DRF**, **React 19**, **TypeScript**, and **PostgreSQL**.
-- **Strength:** I care about the whole lifecycle — clean API contracts, edge cases like idempotent webhooks, smooth UI, and real cloud deployment.
+- **Building with:** **Python**, **Django 5**, **DRF**, **Flask**, **React 19**, **TypeScript**, **PostgreSQL**, and **SQLite**.
+- **Strength:** I care about the whole lifecycle — clean API contracts, real edge cases like idempotent webhooks, responsive UI, and live deployment.
+- **Actively practicing:** Data Structures &amp; Algorithms on **LeetCode** to sharpen problem solving alongside full-stack shipping.
 - **Open to:** Full Stack / Backend / Python Developer roles, internships, and collaborative builds.
 
 ---
@@ -38,35 +40,58 @@ I'm an aspiring **Python Full Stack Developer** focused on turning practical ide
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4>🛍️ UrbanThreads — Full-Stack E-Commerce</h4>
-      <p>Complete storefront &amp; seller workflow featuring product catalog, cart, order lifecycle, JWT auth, and PostgreSQL persistence.</p>
+      <h4>🛍️ urbanthreads — Full-Stack E-Commerce</h4>
+      <p>Clothing storefront &amp; seller workflow featuring product catalog, cart, order lifecycle, JWT auth, and PostgreSQL persistence.</p>
       <p><code>Django 5</code> <code>DRF</code> <code>SimpleJWT</code> <code>React</code> <code>PostgreSQL</code> <code>Render</code></p>
       <p><a href="https://github.com/Ganesh-Reddy-Manda/urbanthreads"><strong>View Repository →</strong></a></p>
     </td>
     <td width="50%" valign="top">
-      <h4>🎮 Flying Punju — Interactive Browser Game</h4>
-      <p>Viral tap-to-fly arcade game with power-ups, shield mechanics, near-miss combo multipliers, and an in-game customizer studio.</p>
-      <p><code>React 19</code> <code>TypeScript</code> <code>Vite</code> <code>Canvas Confetti</code></p>
-      <p><a href="https://github.com/Ganesh-Reddy-Manda/flying-punju"><strong>View Repository →</strong></a></p>
+      <h4>📚 book-hub — Goodreads-Inspired App</h4>
+      <p>Responsive book discovery app with cookie-based JWT authentication, interactive bookshelves, instant filtering, and clean routing.</p>
+      <p><code>React 19</code> <code>Vite</code> <code>React Router</code> <code>JWT Auth</code></p>
+      <p><a href="https://github.com/Ganesh-Reddy-Manda/book-hub"><strong>View Repository →</strong></a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h4>💈 SalonQueue — Live Queue &amp; Booking Platform</h4>
-      <p>Nearby salon discovery with interactive maps, digital walk-in tokens, live wait-time tracking, stylist selection, and verified reviews.</p>
-      <p><code>Django</code> <code>DRF</code> <code>React</code> <code>Leaflet.js</code> <code>Tailwind</code></p>
-      <p><sub><em>Local build complete — ready to publish</em></sub></p>
+      <h4>🧾 tillpoint-assignment — Order Desk API</h4>
+      <p>Pure Python stdlib HTTP server &amp; SQLite store supporting coupons, regional sales tax, idempotent payment webhooks, and daily reports.</p>
+      <p><code>Python 3</code> <code>SQLite</code> <code>REST API</code> <code>Webhooks</code></p>
+      <p><a href="https://github.com/Ganesh-Reddy-Manda/tillpoint-assignment"><strong>View Repository →</strong></a></p>
     </td>
     <td width="50%" valign="top">
-      <h4>🧭 Five-Month Mission — Personal Command Center</h4>
-      <p>Offline-ready web app built to plan and track a 5-month Python Full Stack roadmap, study progress, charts, and job applications.</p>
-      <p><code>Django 5</code> <code>React</code> <code>TypeScript</code> <code>Recharts</code> <code>Tailwind</code></p>
-      <p><sub><em>Local build complete — ready to publish</em></sub></p>
+      <h4>🧠 brain_stroke_prediction — ML Web App ⭐ 1</h4>
+      <p>Machine Learning web application predicting brain stroke risk with a trained model served via Flask and backed by SQLite.</p>
+      <p><code>Python</code> <code>Flask</code> <code>Scikit-learn</code> <code>Pandas</code> <code>SQLite</code></p>
+      <p><a href="https://github.com/Ganesh-Reddy-Manda/brain_stroke_prediction"><strong>View Repository →</strong></a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>⏱️ Focus_Flow — Productivity Timer</h4>
+      <p>Modern React productivity app with customizable focus sessions, task management, activity scheduling, and alarm notifications.</p>
+      <p><code>React</code> <code>JavaScript</code> <code>Productivity</code></p>
+      <p><a href="https://github.com/Ganesh-Reddy-Manda/Focus_Flow"><strong>View Repository →</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>🎮 flying-punju — Interactive Browser Game</h4>
+      <p>Tap-to-fly arcade game featuring power-ups, shield mechanics, near-miss combo multipliers, and an in-game customizer studio.</p>
+      <p><code>React 19</code> <code>TypeScript</code> <code>Vite</code> <code>Canvas</code></p>
+      <p><a href="https://github.com/Ganesh-Reddy-Manda/flying-punju"><strong>View Repository →</strong></a></p>
     </td>
   </tr>
 </table>
 
-> **Bonus Backend Build:** **Tillpoint Order Desk API** — Pure Python 3 standard-library HTTP server &amp; SQLite store supporting coupons, regional sales tax, idempotent payment webhooks, and timezone-aware daily sales reports.
+<p>
+  <strong>More on GitHub:</strong>
+  <a href="https://github.com/Ganesh-Reddy-Manda/portfolio">portfolio</a> ·
+  <a href="https://github.com/Ganesh-Reddy-Manda/movie-recommendation">movie-recommendation</a> ·
+  <a href="https://github.com/Ganesh-Reddy-Manda/ecommerce">ecommerce</a> ·
+  <a href="https://github.com/Ganesh-Reddy-Manda/Food-Munch-app">Food-Munch-app</a> ·
+  <a href="https://github.com/Ganesh-Reddy-Manda/NotePad">NotePad (Angular)</a>
+  <br />
+  <sub><em>Coming soon to GitHub: <strong>SalonQueue</strong> (Django + React + Leaflet live salon queue &amp; booking platform)</em></sub>
+</p>
 
 ---
 
@@ -92,6 +117,17 @@ I'm an aspiring **Python Full Stack Developer** focused on turning practical ide
 
 ---
 
+<a id="leetcode"></a>
+### LeetCode &amp; DSA Progress
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/leetcode-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/leetcode-light.svg" />
+  <img alt="Live LeetCode DSA Telemetry Card" src="./assets/leetcode-dark.svg" width="100%" />
+</picture>
+
+---
+
 <a id="live-telemetry"></a>
 ### Live GitHub Telemetry
 
@@ -108,8 +144,10 @@ I'm an aspiring **Python Full Stack Developer** focused on turning practical ide
 <!-- RECENT_REPOS:START -->
 | Repository | Description | Language | Updated |
 | :--- | :--- | :--- | :--- |
-| [**urbanthreads**](https://github.com/Ganesh-Reddy-Manda/urbanthreads) | Full-stack e-commerce platform (Django + DRF + React + PostgreSQL) | `Python` | `auto-sync` |
-| [**flying-punju**](https://github.com/Ganesh-Reddy-Manda/flying-punju) | Viral tap-to-fly meme game (React 19 + TypeScript + Vite) | `TypeScript` | `auto-sync` |
+| [**urbanthreads**](https://github.com/Ganesh-Reddy-Manda/urbanthreads) | Clothing website — full-stack e-commerce with Django, DRF &amp; React | `JavaScript` | `auto-sync` |
+| [**tillpoint-assignment**](https://github.com/Ganesh-Reddy-Manda/tillpoint-assignment) | Python stdlib order desk API with webhooks &amp; daily sales reports | `Python` | `auto-sync` |
+| [**flying-punju**](https://github.com/Ganesh-Reddy-Manda/flying-punju) | Interactive tap-to-fly game built with React 19, TypeScript &amp; Vite | `TypeScript` | `auto-sync` |
+| [**book-hub**](https://github.com/Ganesh-Reddy-Manda/book-hub) | Goodreads-inspired book app with React 19, Vite &amp; cookie JWT auth | `JavaScript` | `auto-sync` |
 <!-- RECENT_REPOS:END -->
 
 #### Contribution Activity
@@ -125,7 +163,7 @@ I'm an aspiring **Python Full Stack Developer** focused on turning practical ide
 <a id="connect"></a>
 ### Let's Connect
 
-If you're hiring for a **Python Full Stack Developer**, reviewing my projects, or want to build something cool together — say hello!
+If you're hiring for a **Python Full Stack Developer**, checking out my projects, or want to collaborate — reach out anytime!
 
 <p align="left">
   <a href="https://github.com/Ganesh-Reddy-Manda">
@@ -134,12 +172,9 @@ If you're hiring for a **Python Full Stack Developer**, reviewing my projects, o
   <a href="mailto:mandaganeshreddy2005@gmail.com">
     <img src="https://img.shields.io/badge/Email-Let's%20Talk-0284C7?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
-  <!-- TODO: Replace YOUR_LINKEDIN_HANDLE with your real LinkedIn username and uncomment -->
-  <!--
-  <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_HANDLE">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  -->
+  <!-- SOCIAL_LINKS:START -->
+  <!-- Share your LinkedIn & LeetCode usernames and I'll enable these live buttons! -->
+  <!-- SOCIAL_LINKS:END -->
 </p>
 
 <div align="center">

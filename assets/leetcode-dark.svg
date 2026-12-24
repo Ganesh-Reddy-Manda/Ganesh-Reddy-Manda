@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="224" viewBox="0 0 1200 224" role="img" aria-label="Live LeetCode DSA Telemetry">
+  <style>
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+  <rect x="1" y="1" width="1198" height="222" rx="18" fill="#0B0F17" stroke="#1F2A3E" stroke-width="1.2"/>
+  <text x="32" y="38" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#FBBF24">LEETCODE · DSA PROGRESS</text>
+  <text x="1168" y="38" text-anchor="end" class="sans" font-size="12" fill="#64748B">Ready to connect · Share LeetCode username</text>
+
+  <!-- Ring card -->
+  <g transform="translate(136, 128)">
+    
+      <circle cx="0" cy="0" r="56" fill="none" stroke="#1E293B" stroke-width="11"/>
+      <circle cx="0" cy="0" r="56" fill="none" stroke="#34D399" stroke-width="11" stroke-dasharray="120 351.86" stroke-dashoffset="0" opacity="0.45" transform="rotate(-90)"/>
+      <circle cx="0" cy="0" r="56" fill="none" stroke="#FBBF24" stroke-width="11" stroke-dasharray="95 351.86" stroke-dashoffset="-120" opacity="0.45" transform="rotate(-90)"/>
+      <circle cx="0" cy="0" r="56" fill="none" stroke="#FB7185" stroke-width="11" stroke-dasharray="30 351.86" stroke-dashoffset="-215" opacity="0.45" transform="rotate(-90)"/>
+      <text x="0" y="7" text-anchor="middle" class="sans" font-size="26" font-weight="800" fill="#F8FAFC">DSA</text>
+      <text x="0" y="26" text-anchor="middle" class="mono" font-size="10" fill="#64748B">auto-sync</text>
+  </g>
+
+  <!-- Difficulty bars -->
+  
+      <text x="278" y="82" class="mono" font-size="11.2" font-weight="700" letter-spacing="0.8" fill="#34D399">EASY</text>
+      <text x="708" y="82" text-anchor="end" class="mono" font-size="11.2" fill="#94A3B8">sync pending</text>
+      <rect x="278" y="92" width="430" height="10" rx="5" fill="#1E293B"/>
+      <rect x="278" y="92" width="0.00" height="10" rx="5" fill="#34D399"/>
+      <text x="278" y="124" class="mono" font-size="11.2" font-weight="700" letter-spacing="0.8" fill="#FBBF24">MEDIUM</text>
+      <text x="708" y="124" text-anchor="end" class="mono" font-size="11.2" fill="#94A3B8">sync pending</text>
+      <rect x="278" y="134" width="430" height="10" rx="5" fill="#1E293B"/>
+      <rect x="278" y="134" width="0.00" height="10" rx="5" fill="#FBBF24"/>
+      <text x="278" y="166" class="mono" font-size="11.2" font-weight="700" letter-spacing="0.8" fill="#FB7185">HARD</text>
+      <text x="708" y="166" text-anchor="end" class="mono" font-size="11.2" fill="#94A3B8">sync pending</text>
+      <rect x="278" y="176" width="430" height="10" rx="5" fill="#1E293B"/>
+      <rect x="278" y="176" width="0.00" height="10" rx="5" fill="#FB7185"/>
+
+  <!-- Right metric pills -->
+  <g transform="translate(756, 66)">
+    <rect x="0" y="0" width="128" height="118" rx="14" fill="#111827" stroke="#1F2A3E" stroke-width="1.2"/>
+    <rect x="0" y="0" width="128" height="3.5" rx="2" fill="#38BDF8"/>
+    <text x="16" y="30" class="mono" font-size="10" font-weight="700" letter-spacing="0.7" fill="#64748B">RANKING</text>
+    <text x="16" y="76" class="sans" font-size="22" font-weight="800" fill="#F8FAFC">—</text>
+    <text x="16" y="100" class="sans" font-size="11" fill="#94A3B8">Global rank</text>
+  </g>
+
+  <g transform="translate(898, 66)">
+    <rect x="0" y="0" width="128" height="118" rx="14" fill="#111827" stroke="#1F2A3E" stroke-width="1.2"/>
+    <rect x="0" y="0" width="128" height="3.5" rx="2" fill="#FBBF24"/>
+    <text x="16" y="30" class="mono" font-size="10" font-weight="700" letter-spacing="0.7" fill="#64748B">MAX STREAK</text>
+    <text x="16" y="76" class="sans" font-size="24" font-weight="800" fill="#F8FAFC">—</text>
+    <text x="16" y="100" class="sans" font-size="11" fill="#94A3B8">Best run</text>
+  </g>
+
+  <g transform="translate(1040, 66)">
+    <rect x="0" y="0" width="128" height="118" rx="14" fill="#111827" stroke="#1F2A3E" stroke-width="1.2"/>
+    <rect x="0" y="0" width="128" height="3.5" rx="2" fill="#34D399"/>
+    <text x="16" y="30" class="mono" font-size="10" font-weight="700" letter-spacing="0.7" fill="#64748B">ACTIVE DAYS</text>
+    <text x="16" y="76" class="sans" font-size="24" font-weight="800" fill="#F8FAFC">—</text>
+    <text x="16" y="100" class="sans" font-size="11" fill="#94A3B8">Practice days</text>
+  </g>
+
+  <text x="32" y="206" class="mono" font-size="10.2" fill="#64748B">Live GraphQL sync via GitHub Actions · Zero external card servers</text>
+</svg>

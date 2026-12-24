@@ -43,7 +43,7 @@
       <text x="32" y="32" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8">01</text>
       <text x="16" y="60" class="mono" font-size="12" font-weight="700" letter-spacing="0.8" fill="#F8FAFC">CLIENT UI</text>
       <text x="16" y="82" class="sans" font-size="12.5" font-weight="600" fill="#94A3B8">React 19 · Vite</text>
-      <text x="16" y="100" class="sans" font-size="11.5" fill="#64748B">Tailwind · Leaflet</text>
+      <text x="16" y="100" class="sans" font-size="11.5" fill="#64748B">Tailwind · Angular</text>
     </g>
     <g transform="translate(272, 66)">
       <rect x="0" y="0" width="196" height="114" rx="14" fill="#111827" stroke="#1F2A3E" stroke-width="1.2"/>
@@ -51,17 +51,17 @@
       <rect x="16" y="18" width="32" height="20" rx="6" fill="#0A241E" stroke="#065F46" stroke-width="1"/>
       <text x="32" y="32" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#34D399">02</text>
       <text x="16" y="60" class="mono" font-size="12" font-weight="700" letter-spacing="0.8" fill="#F8FAFC">AUTH &amp; API</text>
-      <text x="16" y="82" class="sans" font-size="12.5" font-weight="600" fill="#94A3B8">Django REST</text>
-      <text x="16" y="100" class="sans" font-size="11.5" fill="#64748B">SimpleJWT · CORS</text>
+      <text x="16" y="82" class="sans" font-size="12.5" font-weight="600" fill="#94A3B8">Django · Flask</text>
+      <text x="16" y="100" class="sans" font-size="11.5" fill="#64748B">SimpleJWT · REST</text>
     </g>
     <g transform="translate(502, 66)">
       <rect x="0" y="0" width="196" height="114" rx="14" fill="#111827" stroke="#1F2A3E" stroke-width="1.2"/>
       <rect x="0" y="0" width="196" height="4" rx="2" fill="#818CF8"/>
       <rect x="16" y="18" width="32" height="20" rx="6" fill="#191C3B" stroke="#3730A3" stroke-width="1"/>
       <text x="32" y="32" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#818CF8">03</text>
-      <text x="16" y="60" class="mono" font-size="12" font-weight="700" letter-spacing="0.8" fill="#F8FAFC">LOGIC</text>
+      <text x="16" y="60" class="mono" font-size="12" font-weight="700" letter-spacing="0.8" fill="#F8FAFC">LOGIC &amp; ML</text>
       <text x="16" y="82" class="sans" font-size="12.5" font-weight="600" fill="#94A3B8">Python Services</text>
-      <text x="16" y="100" class="sans" font-size="11.5" fill="#64748B">Orders · Webhooks</text>
+      <text x="16" y="100" class="sans" font-size="11.5" fill="#64748B">Webhooks · Sklearn</text>
     </g>
     <g transform="translate(732, 66)">
       <rect x="0" y="0" width="196" height="114" rx="14" fill="#111827" stroke="#1F2A3E" stroke-width="1.2"/>
