@@ -27,7 +27,7 @@ ASSETS_DIR = ROOT / "assets"
 README_PATH = ROOT / "README.md"
 
 DEFAULT_USERNAME = "Ganesh-Reddy-Manda"
-DEFAULT_LEETCODE_USERNAME = ""  # Set your LeetCode username here or via LEETCODE_USERNAME env var
+DEFAULT_LEETCODE_USERNAME = "Ganesh_Reddy_Manda"
 DISPLAY_NAME = "Ganesh Reddy Manda"
 ROLE_LINES = [
     "Python Full Stack Developer",

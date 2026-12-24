@@ -120,11 +120,13 @@ I'm a **Computer Science Engineering student** and aspiring **Python Full Stack 
 <a id="leetcode"></a>
 ### LeetCode &amp; DSA Progress
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/leetcode-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/leetcode-light.svg" />
-  <img alt="Live LeetCode DSA Telemetry Card" src="./assets/leetcode-dark.svg" width="100%" />
-</picture>
+<a href="https://leetcode.com/u/Ganesh_Reddy_Manda/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/leetcode-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/leetcode-light.svg" />
+    <img alt="Live LeetCode DSA Telemetry Card" src="./assets/leetcode-dark.svg" width="100%" />
+  </picture>
+</a>
 
 ---
 
@@ -173,7 +175,12 @@ If you're hiring for a **Python Full Stack Developer**, checking out my projects
     <img src="https://img.shields.io/badge/Email-Let's%20Talk-0284C7?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
   <!-- SOCIAL_LINKS:START -->
-  <!-- Share your LinkedIn & LeetCode usernames and I'll enable these live buttons! -->
+  <a href="https://www.linkedin.com/in/m-ganesh-reddy248/">
+    <img src="https://img.shields.io/badge/LinkedIn-m--ganesh--reddy248-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="https://leetcode.com/u/Ganesh_Reddy_Manda/">
+    <img src="https://img.shields.io/badge/LeetCode-Ganesh__Reddy__Manda-F59E0B?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" />
+  </a>
   <!-- SOCIAL_LINKS:END -->
 </p>
 

@@ -32,7 +32,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
-          LEETCODE_USERNAME: ${{ vars.LEETCODE_USERNAME }}
+          LEETCODE_USERNAME: ${{ vars.LEETCODE_USERNAME || 'Ganesh_Reddy_Manda' }}
         run: python scripts/generate_profile.py --mode=live
 
       - name: Commit & push updated assets
