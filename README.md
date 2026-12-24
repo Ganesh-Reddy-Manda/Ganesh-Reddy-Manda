@@ -146,10 +146,10 @@ I'm a **Computer Science Engineering student** and aspiring **Python Full Stack 
 <!-- RECENT_REPOS:START -->
 | Repository | Description | Language | Updated |
 | :--- | :--- | :--- | :--- |
-| [**urbanthreads**](https://github.com/Ganesh-Reddy-Manda/urbanthreads) | Clothing website — full-stack e-commerce with Django, DRF &amp; React | `JavaScript` | `auto-sync` |
-| [**tillpoint-assignment**](https://github.com/Ganesh-Reddy-Manda/tillpoint-assignment) | Python stdlib order desk API with webhooks &amp; daily sales reports | `Python` | `auto-sync` |
-| [**flying-punju**](https://github.com/Ganesh-Reddy-Manda/flying-punju) | Interactive tap-to-fly game built with React 19, TypeScript &amp; Vite | `TypeScript` | `auto-sync` |
-| [**book-hub**](https://github.com/Ganesh-Reddy-Manda/book-hub) | Goodreads-inspired book app with React 19, Vite &amp; cookie JWT auth | `JavaScript` | `auto-sync` |
+| [**urbanthreads**](https://github.com/Ganesh-Reddy-Manda/urbanthreads) | clothing  website | `JavaScript` | `2026-12-11` |
+| [**tillpoint-assignment**](https://github.com/Ganesh-Reddy-Manda/tillpoint-assignment) | Full-stack project repository | `Python` | `2026-11-22` |
+| [**flying-punju**](https://github.com/Ganesh-Reddy-Manda/flying-punju) | game for  entertainment purpose only . Experiment purpose build | `TypeScript` | `2026-11-03` |
+| [**book-hub**](https://github.com/Ganesh-Reddy-Manda/book-hub) | A full-featured, responsive Goodreads-inspired Book Hub application b... | `JavaScript` | `2026-08-29` |
 <!-- RECENT_REPOS:END -->
 
 #### Contribution Activity
