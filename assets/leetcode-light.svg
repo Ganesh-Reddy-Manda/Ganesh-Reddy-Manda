@@ -5,7 +5,7 @@
   </style>
   <rect x="1" y="1" width="1198" height="222" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
   <text x="32" y="38" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#D97706">LEETCODE · DSA PROGRESS</text>
-  <text x="1168" y="38" text-anchor="end" class="sans" font-size="12" fill="#64748B">leetcode.com/u/Ganesh_Reddy_Manda · Synced 26 Dec 2026 · 10:17 IST</text>
+  <text x="1168" y="38" text-anchor="end" class="sans" font-size="12" fill="#64748B">leetcode.com/u/Ganesh_Reddy_Manda · Synced 26 Dec 2026 · 18:01 IST</text>
 
   <!-- Ring card -->
   <g transform="translate(136, 128)">
@@ -38,7 +38,7 @@
     <rect x="0" y="0" width="128" height="118" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
     <rect x="0" y="0" width="128" height="3.5" rx="2" fill="#0284C7"/>
     <text x="16" y="30" class="mono" font-size="10" font-weight="700" letter-spacing="0.7" fill="#64748B">RANKING</text>
-    <text x="16" y="76" class="sans" font-size="22" font-weight="800" fill="#0F172A">#1,153,043</text>
+    <text x="16" y="76" class="sans" font-size="22" font-weight="800" fill="#0F172A">#1,153,453</text>
     <text x="16" y="100" class="sans" font-size="11" fill="#475569">Global rank</text>
   </g>
 
